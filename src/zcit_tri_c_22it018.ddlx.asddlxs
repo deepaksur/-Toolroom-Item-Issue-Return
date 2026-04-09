@@ -1,0 +1,61 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Issue Item',
+    typeNamePlural: 'Issue Items',
+    title: { type: #STANDARD, label: 'Item No', value: 'ItemNo' }
+  }
+}
+annotate entity ZCIT_TRI_C_22IT018 with
+{
+  @UI.facet: [
+    {
+      id: 'IssueItemDetail',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Tool Issue Item Details',
+      position: 10
+    }
+  ]
+ 
+  @UI: { lineItem: [{position: 10, label: 'Issue Document'}],
+         identification: [{position: 10, label: 'Issue Document'}] }
+  IssueDocument;
+ 
+  @EndUserText.label: 'Item No'
+  @UI: { lineItem: [{position: 20, label: 'Item No'}],
+         identification: [{position: 20, label: 'Item No'}] }
+  ItemNo;
+ 
+  @UI: { lineItem: [{position: 30, label: 'Tool ID'}],
+         identification: [{position: 30, label: 'Tool ID'}] }
+  ToolId;
+ 
+  @UI: { lineItem: [{position: 40, label: 'Description'}],
+         identification: [{position: 40, label: 'Description'}] }
+  ToolDescription;
+ 
+  @UI: { lineItem: [{position: 50, label: 'Quantity'}],
+         identification: [{position: 50, label: 'Quantity'}] }
+  Quantity;
+ 
+  @UI: { lineItem: [{position: 60, label: 'Return By'}],
+         identification: [{position: 60, label: 'Return By'}] }
+  ReturnByDate;
+ 
+  @UI: { lineItem: [{position: 70, label: 'Returned On'}],
+         identification: [{position: 70, label: 'Returned On'}] }
+  ReturnedDate;
+ 
+  @UI: { lineItem: [{position: 80, label: 'Return Status'}],
+         identification: [{position: 80, label: 'Return Status'}] }
+  ReturnStatus;
+ 
+  @UI.hidden: true  Qtyunit;
+  @UI.hidden: true  LocalCreatedBy;
+  @UI.hidden: true  LocalCreatedAt;
+  @UI.hidden: true  LocalLastChangedBy;
+  @UI.hidden: true  LocalLastChangedAt;
+}
+
+

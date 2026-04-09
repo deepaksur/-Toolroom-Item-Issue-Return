@@ -1,0 +1,76 @@
+unmanaged implementation in class zbp_trh_i_22it018 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZCIT_TRH_I_22IT018 alias IssueHdr
+  implementation in class zbp_trhdr_22it018_d unique
+  draft table zhd_22it018
+  lock master total etag LocalLastChangedAt
+  authorization master ( instance )
+  etag master LocalLastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  draft action Activate optimized;
+  draft action Discard;
+
+    field ( mandatory : create ) IssueDocument;
+  field ( readonly : update )  IssueDocument;
+  field ( readonly )           LocalLastChangedAt;
+
+
+  association _issueitem { create; with draft; }
+
+  mapping for zcit_trh_22it018
+  {
+    IssueDocument      = issuedocument;
+    IssuedTo           = issuedto;
+    Department         = department;
+    IssueDate          = issuedate;
+    IssuedBy           = issuedby;
+    Remarks            = remarks;
+    Status             = status;
+    LocalCreatedBy     = local_created_by;
+    LocalCreatedAt     = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZCIT_TRI_I_22IT018 alias IssueItm
+  implementation in class zbp_tritm_22it018 unique
+  draft table zcit_i_22it018_d
+  lock dependent by _issueHeader
+  authorization dependent by _issueHeader
+  etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  field ( readonly : update, mandatory : create ) ItemNo;
+  field ( readonly ) IssueDocument;
+
+  association _issueHeader { with draft; }
+
+  mapping for zcit_tri_22it018
+  {
+    IssueDocument      = issuedocument;
+    ItemNo             = itemno;
+    ToolId             = toolid;
+    ToolDescription    = tooldescription;
+    Quantity           = quantity;
+    Qtyunit            = qtyunit;
+    ReturnByDate       = returnbydate;
+    ReturnedDate       = returneddate;
+    ReturnStatus       = returnstatus;
+    LocalCreatedBy     = local_created_by;
+    LocalCreatedAt     = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

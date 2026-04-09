@@ -1,0 +1,68 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Issue Document',
+    typeNamePlural: 'Issue Documents',
+    title: { type: #STANDARD, label: 'Issue Document', value: 'IssueDocument' }
+  }
+}
+annotate entity ZCIT_TRH_C_22IT018 with
+{
+  @UI.facet: [
+    {
+      id: 'IssueHeader',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Issue Details',
+      position: 10
+    },
+    {
+      id: 'IssueItems',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Issued Tools',
+      position: 20,
+      targetElement: '_issueitem'
+    }
+  ]
+ 
+  @UI: { lineItem: [{position: 10, label: 'Issue Document'}],
+         identification: [{position: 10, label: 'Issue Document'}],
+         selectionField: [{position: 10}] }
+  IssueDocument;
+ 
+  @UI: { lineItem: [{position: 20, label: 'Issued To'}],
+         identification: [{position: 20, label: 'Issued To'}],
+         selectionField: [{position: 20}] }
+  IssuedTo;
+ 
+  @UI: { lineItem: [{position: 30, label: 'Department'}],
+         identification: [{position: 30, label: 'Department'}],
+         selectionField: [{position: 30}] }
+  Department;
+ 
+  @UI: { lineItem: [{position: 40, label: 'Issue Date'}],
+         identification: [{position: 40, label: 'Issue Date'}] }
+  IssueDate;
+ 
+  @UI: { lineItem: [{position: 50, label: 'Issued By'}],
+         identification: [{position: 50, label: 'Issued By'}] }
+  IssuedBy;
+ 
+  @UI: { lineItem: [{position: 60, label: 'Status'}],
+         identification: [{position: 60, label: 'Status'}],
+         selectionField: [{position: 60}] }
+  Status;
+ 
+  @UI: { identification: [{position: 70, label: 'Remarks'}] }
+  Remarks;
+ 
+  @UI: { identification: [{position: 80, label: 'Created By'}] }
+  LocalCreatedBy;
+ 
+  @UI: { identification: [{position: 90, label: 'Created At'}] }
+  LocalCreatedAt;
+}
+
+
+

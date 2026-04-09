@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def - Toolroom Issue App'
+define service ZCIT_TR_UI_22IT018 {
+  expose ZCIT_TRH_C_22IT018;
+  expose ZCIT_TRI_C_22IT018;
+}
